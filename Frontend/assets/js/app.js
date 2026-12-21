@@ -17,9 +17,12 @@ function showToast(message) {
 }
 
 function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
+  const resolved = theme === "system"
+    ? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+    : theme;
+  document.documentElement.dataset.theme = resolved;
   const button = document.querySelector("#theme-toggle");
-  if (button) button.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+  if (button) button.setAttribute("aria-label", resolved === "dark" ? "Switch to light theme" : "Switch to dark theme");
 }
 
 async function initializeTheme() {
