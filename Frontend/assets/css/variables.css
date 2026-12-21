@@ -1,0 +1,328 @@
+/* =====================================================
+   TODO APP - GLOBAL DESIGN SYSTEM
+   File: Frontend/assets/css/variables.css
+===================================================== */
+
+/* -----------------------------------------------------
+   1. DARK THEME (DEFAULT)
+----------------------------------------------------- */
+
+:root {
+    color-scheme: dark;
+
+    /* Brand */
+    --primary: #4F8CFF;
+    --primary-hover: #3978EB;
+    --primary-light: rgba(79, 140, 255, 0.15);
+
+    /* Backgrounds */
+    --bg-primary: #111318;
+    --bg-secondary: #181B22;
+    --bg-tertiary: #20242D;
+    --bg-hover: #272C37;
+    --bg-active: #2D3442;
+
+    /* Panels */
+    --sidebar-bg: #171A21;
+    --task-panel-bg: #111318;
+    --details-panel-bg: #181B22;
+
+    /* Text */
+    --text-primary: #F4F6FA;
+    --text-secondary: #A2A9B6;
+    --text-muted: #717988;
+    --text-disabled: #505765;
+    --text-inverse: #FFFFFF;
+
+    /* Borders */
+    --border-color: #292E39;
+    --border-light: #343B49;
+    --border-focus: #4F8CFF;
+
+    /* Status */
+    --success: #22C55E;
+    --success-bg: rgba(34, 197, 94, 0.12);
+    --warning: #F59E0B;
+    --warning-bg: rgba(245, 158, 11, 0.12);
+    --danger: #EF4444;
+    --danger-bg: rgba(239, 68, 68, 0.12);
+    --info: #38BDF8;
+    --info-bg: rgba(56, 189, 248, 0.12);
+
+    /* Task priorities */
+    --priority-low: #64748B;
+    --priority-medium: #3B82F6;
+    --priority-high: #F59E0B;
+    --priority-urgent: #EF4444;
+
+    /* Typography */
+    --font-primary: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+    --font-monospace: "SFMono-Regular", Consolas, monospace;
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-md: 1.0625rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 1.875rem;
+    --font-size-3xl: 2.25rem;
+
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    --line-height-tight: 1.25;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.7;
+
+    /* Spacing scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+
+    /* Application dimensions */
+    --sidebar-width: 250px;
+    --task-panel-width: 420px;
+    --details-panel-width: 380px;
+    --topbar-height: 64px;
+
+    /* Radius */
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.15);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.22);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+    /* Motion */
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 350ms ease;
+
+    /* Stacking order */
+    --z-base: 1;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-overlay: 500;
+    --z-modal: 1000;
+    --z-tooltip: 1100;
+}
+
+/* -----------------------------------------------------
+   2. LIGHT THEME
+   Apply with: <html data-theme="light">
+----------------------------------------------------- */
+
+[data-theme="light"] {
+    color-scheme: light;
+
+    --bg-primary: #F5F7FA;
+    --bg-secondary: #FFFFFF;
+    --bg-tertiary: #EDF0F5;
+    --bg-hover: #E8EDF5;
+    --bg-active: #DCE7FA;
+
+    --sidebar-bg: #FFFFFF;
+    --task-panel-bg: #F8FAFC;
+    --details-panel-bg: #FFFFFF;
+
+    --text-primary: #172033;
+    --text-secondary: #5F6B7C;
+    --text-muted: #8490A0;
+    --text-disabled: #AAB2BF;
+    --text-inverse: #FFFFFF;
+
+    --border-color: #E1E6EE;
+    --border-light: #D3DAE5;
+
+    --primary-light: rgba(79, 140, 255, 0.1);
+
+    --success-bg: rgba(34, 197, 94, 0.1);
+    --warning-bg: rgba(245, 158, 11, 0.1);
+    --danger-bg: rgba(239, 68, 68, 0.1);
+    --info-bg: rgba(56, 189, 248, 0.1);
+
+    --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 10px 30px rgba(15, 23, 42, 0.12);
+}
+
+/* -----------------------------------------------------
+   3. GLOBAL BASE STYLES
+----------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-width: 320px;
+    margin: 0;
+    font-family: var(--font-primary);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-normal);
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    transition:
+        background-color var(--transition-normal),
+        color var(--transition-normal);
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* -----------------------------------------------------
+   4. ACCESSIBILITY
+----------------------------------------------------- */
+
+:focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 3px;
+}
+
+::selection {
+    color: var(--text-primary);
+    background: var(--primary-light);
+}
+
+/* -----------------------------------------------------
+   5. SCROLLBARS
+----------------------------------------------------- */
+
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-light) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-light);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* -----------------------------------------------------
+   6. SMALL REUSABLE UTILITIES
+----------------------------------------------------- */
+
+.hidden {
+    display: none !important;
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+.text-primary {
+    color: var(--primary);
+}
+
+.text-success {
+    color: var(--success);
+}
+
+.text-danger {
+    color: var(--danger);
+}
+
+.text-warning {
+    color: var(--warning);
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.w-full {
+    width: 100%;
+}
