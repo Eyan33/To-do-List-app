@@ -1,0 +1,81 @@
+/* =====================================================
+   TASK LIST AND TASK ROWS
+===================================================== */
+
+.task-list { align-content: start; }
+.task-group { display: grid; gap: 7px; margin-bottom: 19px; }
+.task-group__heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 9px 0 3px;
+  color: var(--text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+.task-group__heading::after { height: 1px; flex: 1; content: ""; background: var(--border-color); }
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 11px;
+  padding: 12px 13px;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+.task-item:hover { background: var(--bg-tertiary); border-color: var(--border-light); transform: translateY(-1px); }
+.task-item.is-selected, .task-item[aria-selected="true"] { background: var(--primary-light); border-color: rgba(79, 140, 255, .48); }
+.task-item.is-completed .task-item__title { color: var(--text-muted); text-decoration: line-through; }
+.task-item__check, .task-checkbox {
+  display: grid;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+  place-items: center;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1.5px solid var(--border-light);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+.task-item__check:hover, .task-checkbox:hover { color: var(--success); border-color: var(--success); }
+.task-item__check.is-checked, .task-checkbox:checked { color: #fff; background: var(--success); border-color: var(--success); }
+.task-item__check.is-checked::after { content: "✓"; font-size: 12px; font-weight: 700; }
+
+.task-item__body { flex: 1; min-width: 0; }
+.task-item__title { display: block; overflow-wrap: anywhere; color: var(--text-primary); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); line-height: 1.45; }
+.task-item__description { display: block; margin-top: 4px; overflow: hidden; color: var(--text-muted); font-size: var(--font-size-xs); text-overflow: ellipsis; white-space: nowrap; }
+.task-item__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; margin-top: 8px; }
+.task-item__date, .task-item__project, .task-item__subtasks {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 10px;
+}
+.task-item__date.is-overdue { color: var(--danger); }
+.task-item__priority { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--text-disabled); }
+.task-item__priority--low { background: var(--priority-low); }
+.task-item__priority--medium { background: var(--priority-medium); }
+.task-item__priority--high { background: var(--priority-high); }
+.task-item__priority--urgent { background: var(--priority-urgent); }
+.task-item__actions { display: flex; align-items: center; gap: 2px; opacity: 0; transition: opacity var(--transition-fast); }
+.task-item:hover .task-item__actions, .task-item:focus-within .task-item__actions { opacity: 1; }
+.task-item__action { display: grid; width: 27px; height: 27px; place-items: center; color: var(--text-muted); background: transparent; border: 0; border-radius: 5px; }
+.task-item__action:hover { color: var(--text-primary); background: var(--bg-hover); }
+.task-item__priority-label { color: var(--text-muted); font-size: 10px; }
+
+.task-list__empty { padding: 35px 15px; color: var(--text-muted); text-align: center; font-size: var(--font-size-sm); }
+.task-list__section { margin-top: 22px; }
+.task-list__section-title { margin: 0 0 9px; color: var(--text-secondary); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); }
+
+@media (hover: none) {
+  .task-item__actions { opacity: 1; }
+}

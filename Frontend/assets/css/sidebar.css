@@ -1,0 +1,37 @@
+/* =====================================================
+   SIDEBAR NAVIGATION
+===================================================== */
+
+.sidebar { scrollbar-width: thin; }
+.sidebar__collapse { width: 30px; height: 30px; font-size: 15px; }
+.sidebar.is-collapsed { width: 68px; padding-right: 7px; padding-left: 7px; }
+.app-shell:has(.sidebar.is-collapsed) { grid-template-columns: 68px minmax(0, 1fr); }
+.sidebar.is-collapsed .brand__name,
+.sidebar.is-collapsed .profile-switcher__text,
+.sidebar.is-collapsed .profile-switcher__chevron,
+.sidebar.is-collapsed .sidebar__section-label,
+.sidebar.is-collapsed .nav-link > span:not(.nav-link__icon):not(.project-dot),
+.sidebar.is-collapsed .nav-link__count,
+.sidebar.is-collapsed .storage-status { display: none; }
+.sidebar.is-collapsed .sidebar__brand,
+.sidebar.is-collapsed .profile-switcher,
+.sidebar.is-collapsed .nav-link,
+.sidebar.is-collapsed .sidebar__section-heading,
+.sidebar.is-collapsed .sidebar__footer { justify-content: center; }
+.sidebar.is-collapsed .profile-switcher { width: 44px; align-self: center; padding: 5px; }
+.sidebar.is-collapsed .sidebar__brand { margin-right: 0; margin-left: 0; }
+.sidebar.is-collapsed .nav-link { width: 46px; align-self: center; padding: 8px; }
+.sidebar.is-collapsed .sidebar__section-heading .icon-button { display: none; }
+.sidebar.is-collapsed .project-list { justify-items: center; }
+
+.project-list .nav-link { min-width: 0; }
+.project-list .nav-link.is-active { color: var(--primary); }
+.project-list .nav-link .project-dot { margin-left: 1px; }
+.nav-link[aria-current="page"] { color: var(--primary); background: var(--primary-light); }
+.nav-link[aria-current="page"] .nav-link__icon { color: var(--primary); }
+.nav-link__icon--priority { color: var(--warning); }
+.nav-link:hover .project-dot { box-shadow: 0 0 0 3px var(--bg-active); }
+
+@media (max-width: 820px) {
+  .sidebar__collapse { display: none; }
+}
