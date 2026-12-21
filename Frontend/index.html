@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="A focused, offline-first task and project manager.">
+  <title>Focus — Tasks & Projects</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell" id="app">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar__brand">
+        <a class="brand" href="#today" aria-label="Focus home">
+          <span class="brand__mark" aria-hidden="true">F</span>
+          <span class="brand__name">Focus</span>
+        </a>
+        <button class="icon-button sidebar__collapse" id="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">
+          <span aria-hidden="true">☰</span>
+        </button>
+      </div>
+
+      <button class="profile-switcher" id="profile-switcher" type="button" aria-label="Current workspace">
+        <span class="avatar avatar--brand" aria-hidden="true">E</span>
+        <span class="profile-switcher__text">
+          <strong>Personal workspace</strong>
+          <small>Free plan</small>
+        </span>
+        <span class="profile-switcher__chevron" aria-hidden="true">⌄</span>
+      </button>
+
+      <nav class="primary-nav" aria-label="Views">
+        <p class="sidebar__section-label">Workspace</p>
+        <a class="nav-link is-active" href="#today" data-view="today" aria-current="page">
+          <span class="nav-link__icon" aria-hidden="true">☀</span><span>Today</span>
+          <span class="nav-link__count" id="today-count">0</span>
+        </a>
+        <a class="nav-link" href="#upcoming" data-view="upcoming">
+          <span class="nav-link__icon" aria-hidden="true">▦</span><span>Upcoming</span>
+        </a>
+        <a class="nav-link" href="#calendar" data-view="calendar">
+          <span class="nav-link__icon" aria-hidden="true">▣</span><span>Calendar</span>
+        </a>
+        <a class="nav-link" href="#all-tasks" data-view="all">
+          <span class="nav-link__icon" aria-hidden="true">☷</span><span>All tasks</span>
+        </a>
+
+        <div class="sidebar__section-heading">
+          <p class="sidebar__section-label">Organize</p>
+          <button class="icon-button icon-button--small" id="add-project-button" type="button" aria-label="Add project">+</button>
+        </div>
+        <div class="project-list" id="project-list">
+          <a class="nav-link" href="#inbox" data-view="inbox">
+            <span class="project-dot project-dot--blue" aria-hidden="true"></span><span>Inbox</span>
+          </a>
+        </div>
+
+        <p class="sidebar__section-label sidebar__section-label--spaced">Filters & labels</p>
+        <a class="nav-link" href="#important" data-view="important">
+          <span class="nav-link__icon nav-link__icon--priority" aria-hidden="true">★</span><span>Important</span>
+        </a>
+        <a class="nav-link" href="#completed" data-view="completed">
+          <span class="nav-link__icon" aria-hidden="true">✓</span><span>Completed</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <a class="nav-link" href="#settings" data-view="settings">
+          <span class="nav-link__icon" aria-hidden="true">⚙</span><span>Settings</span>
+        </a>
+        <div class="storage-status" id="storage-status">
+          <span class="status-indicator" aria-hidden="true"></span>
+          <span>Offline storage ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar__breadcrumb">
+          <span class="topbar__workspace">Personal workspace</span>
+          <span aria-hidden="true">/</span>
+          <h1 id="view-title">Today</h1>
+        </div>
+        <div class="topbar__actions">
+          <label class="search-box" for="global-search">
+            <span aria-hidden="true">⌕</span>
+            <input id="global-search" type="search" placeholder="Search tasks..." autocomplete="off">
+            <kbd>Ctrl K</kbd>
+          </label>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme">◐</button>
+          <button class="avatar avatar--user" id="user-menu-button" type="button" aria-label="Open account menu">E</button>
+        </div>
+      </header>
+
+      <section class="task-workspace" aria-label="Task workspace">
+        <div class="task-column">
+          <div class="view-heading">
+            <div>
+              <p class="eyebrow" id="view-date">YOUR TASKS</p>
+              <h2 id="view-heading">Today</h2>
+              <p class="view-heading__subtitle" id="view-subtitle">A clear plan starts with one task.</p>
+            </div>
+            <div class="view-heading__actions">
+              <button class="button button--secondary" id="sort-tasks-button" type="button">
+                <span aria-hidden="true">↕</span> Sort
+              </button>
+              <button class="button button--primary" id="add-task-button" type="button">
+                <span aria-hidden="true">+</span> Add task
+              </button>
+            </div>
+          </div>
+
+          <form class="quick-add" id="quick-add-form">
+            <span class="quick-add__plus" aria-hidden="true">+</span>
+            <input id="quick-task-input" name="title" type="text" placeholder="Add a task..." aria-label="New task title" maxlength="180" required>
+            <button class="quick-add__submit" type="submit">Add</button>
+          </form>
+
+          <div class="task-toolbar">
+            <div class="task-toolbar__filters" role="group" aria-label="Task status filter">
+              <button class="filter-chip is-active" type="button" data-task-filter="all" aria-pressed="true">All</button>
+              <button class="filter-chip" type="button" data-task-filter="open" aria-pressed="false">Open</button>
+              <button class="filter-chip" type="button" data-task-filter="completed" aria-pressed="false">Completed</button>
+            </div>
+            <span class="task-total" id="task-total">0 tasks</span>
+          </div>
+
+          <div class="task-list" id="task-list" aria-live="polite">
+            <div class="empty-state" id="empty-state">
+              <div class="empty-state__illustration" aria-hidden="true">✓</div>
+              <h3>Your task list is clear</h3>
+              <p>Add a task to get started. Your tasks will be saved on this device.</p>
+              <button class="button button--secondary" id="empty-add-task-button" type="button">Create your first task</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="details-panel" id="task-details-panel" aria-label="Task details">
+          <div class="details-panel__empty" id="details-empty-state">
+            <div class="details-panel__empty-icon" aria-hidden="true">☷</div>
+            <h2>Select a task</h2>
+            <p>Choose a task to view its details, add notes, and manage subtasks.</p>
+          </div>
+
+          <div class="task-details is-hidden" id="task-details">
+            <div class="details-panel__header">
+              <span class="eyebrow">TASK DETAILS</span>
+              <button class="icon-button" id="close-details-button" type="button" aria-label="Close task details">×</button>
+            </div>
+            <div class="task-details__content">
+              <label class="task-details__title-label" for="detail-title">Task name</label>
+              <textarea id="detail-title" class="task-details__title" rows="2" maxlength="180" placeholder="Task title"></textarea>
+
+              <div class="detail-field">
+                <label for="detail-project">Project</label>
+                <select id="detail-project">
+                  <option value="">No project</option>
+                </select>
+              </div>
+              <div class="detail-grid">
+                <div class="detail-field">
+                  <label for="detail-priority">Priority</label>
+                  <select id="detail-priority">
+                    <option value="none">None</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                  </select>
+                </div>
+                <div class="detail-field">
+                  <label for="detail-due-date">Due date</label>
+                  <input id="detail-due-date" type="date">
+                </div>
+              </div>
+
+              <div class="detail-section">
+                <div class="detail-section__heading">
+                  <h3>Subtasks</h3>
+                  <span class="detail-section__count" id="subtask-count">0</span>
+                </div>
+                <div class="subtask-list" id="subtask-list"></div>
+                <form class="inline-add" id="subtask-form">
+                  <input id="subtask-input" type="text" placeholder="Add a subtask..." aria-label="New subtask" maxlength="180">
+                  <button type="submit" aria-label="Add subtask">+</button>
+                </form>
+              </div>
+
+              <div class="detail-section">
+                <h3>Notes</h3>
+                <textarea id="detail-notes" class="notes-input" rows="5" placeholder="Add notes or a description..."></textarea>
+              </div>
+            </div>
+            <div class="task-details__footer">
+              <button class="button button--danger-ghost" id="delete-task-button" type="button">Delete task</button>
+              <button class="button button--primary" id="save-task-button" type="button">Save changes</button>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="app-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+    <form method="dialog" id="project-form">
+      <div class="dialog-header">
+        <h2 id="project-dialog-title">Create project</h2>
+        <button class="icon-button" type="button" data-close-dialog aria-label="Close dialog">×</button>
+      </div>
+      <label for="project-name">Project name</label>
+      <input id="project-name" name="name" type="text" maxlength="80" placeholder="e.g. Personal goals" required>
+      <div class="dialog-actions">
+        <button class="button button--secondary" type="button" data-close-dialog>Cancel</button>
+        <button class="button button--primary" type="submit">Create project</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
