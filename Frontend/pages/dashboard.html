@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Your productivity overview, task progress and upcoming work.">
+  <title>Dashboard — Focus</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar__brand">
+        <a class="brand" href="../index.html#today"><span class="brand__mark">F</span><span class="brand__name">Focus</span></a>
+        <button class="icon-button sidebar__collapse" id="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">☰</button>
+      </div>
+      <button class="profile-switcher" type="button" aria-label="Current workspace">
+        <span class="avatar avatar--brand">E</span><span class="profile-switcher__text"><strong>Personal workspace</strong><small>Free plan</small></span><span class="profile-switcher__chevron">⌄</span>
+      </button>
+      <nav class="primary-nav" aria-label="Workspace navigation">
+        <p class="sidebar__section-label">Workspace</p>
+        <a class="nav-link" href="../index.html#today"><span class="nav-link__icon">☀</span><span>Today</span></a>
+        <a class="nav-link" href="../index.html#upcoming"><span class="nav-link__icon">▦</span><span>Upcoming</span></a>
+        <a class="nav-link" href="calendar.html"><span class="nav-link__icon">▣</span><span>Calendar</span></a>
+        <a class="nav-link" href="../index.html#all-tasks"><span class="nav-link__icon">☷</span><span>All tasks</span></a>
+        <p class="sidebar__section-label sidebar__section-label--spaced">Organize</p>
+        <a class="nav-link" href="projects.html"><span class="nav-link__icon">▤</span><span>Projects</span></a>
+        <p class="sidebar__section-label sidebar__section-label--spaced">Overview</p>
+        <a class="nav-link is-active" href="dashboard.html" aria-current="page"><span class="nav-link__icon">◫</span><span>Dashboard</span></a>
+        <a class="nav-link" href="../index.html#important"><span class="nav-link__icon">★</span><span>Important</span></a>
+        <a class="nav-link" href="../index.html#completed"><span class="nav-link__icon">✓</span><span>Completed</span></a>
+      </nav>
+      <div class="sidebar__footer">
+        <a class="nav-link" href="settings.html"><span class="nav-link__icon">⚙</span><span>Settings</span></a>
+        <div class="storage-status"><span class="status-indicator"></span><span>Offline storage ready</span></div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar__breadcrumb"><span class="topbar__workspace">Personal workspace</span><span aria-hidden="true">/</span><h1>Dashboard</h1></div>
+        <div class="topbar__actions">
+          <label class="search-box" for="dashboard-search"><span aria-hidden="true">⌕</span><input id="dashboard-search" type="search" placeholder="Search tasks..." autocomplete="off"><kbd>Ctrl K</kbd></label>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+          <a class="avatar avatar--user" href="settings.html" aria-label="Account settings">E</a>
+        </div>
+      </header>
+
+      <section class="task-column dashboard-page" aria-labelledby="dashboard-title">
+        <div class="view-heading">
+          <div><p class="eyebrow">WORKSPACE OVERVIEW</p><h2 id="dashboard-title">Dashboard</h2><p class="view-heading__subtitle">A snapshot of your tasks and progress.</p></div>
+          <div class="view-heading__actions"><a class="button button--secondary" href="calendar.html">View calendar</a><a class="button button--primary" href="../index.html#today">+ Add task</a></div>
+        </div>
+
+        <section class="dashboard-stats" aria-label="Task statistics">
+          <article class="dashboard-stat"><span class="dashboard-stat__label">Total tasks</span><strong id="stat-total">0</strong><span class="dashboard-stat__hint">Tasks in your workspace</span></article>
+          <article class="dashboard-stat"><span class="dashboard-stat__label">Completed</span><strong id="stat-completed">0</strong><span class="dashboard-stat__hint">Tasks finished</span></article>
+          <article class="dashboard-stat"><span class="dashboard-stat__label">In progress</span><strong id="stat-open">0</strong><span class="dashboard-stat__hint">Tasks still open</span></article>
+          <article class="dashboard-stat"><span class="dashboard-stat__label">Overdue</span><strong id="stat-overdue">0</strong><span class="dashboard-stat__hint">Past their due date</span></article>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="progress-title">
+          <div class="dashboard-section__heading"><div><p class="eyebrow">YOUR ACTIVITY</p><h3 id="progress-title">Completion progress</h3></div><span id="completion-percentage">0%</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Task completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="completion-progress"><span id="completion-progress-bar"></span></div>
+          <p class="dashboard-muted" id="completion-summary">Complete a task to start tracking your progress.</p>
+        </section>
+
+        <div class="dashboard-grid">
+          <section class="dashboard-section" aria-labelledby="upcoming-title">
+            <div class="dashboard-section__heading"><h3 id="upcoming-title">Upcoming tasks</h3><a href="../index.html#upcoming">See all</a></div>
+            <div id="dashboard-upcoming" class="dashboard-list"><p class="dashboard-empty">No upcoming tasks yet.</p></div>
+          </section>
+          <section class="dashboard-section" aria-labelledby="recent-title">
+            <div class="dashboard-section__heading"><h3 id="recent-title">Recently completed</h3><a href="../index.html#completed">See all</a></div>
+            <div id="dashboard-completed" class="dashboard-list"><p class="dashboard-empty">Completed tasks will appear here.</p></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="../assets/js/pages/dashboard.js"></script>
+</body>
+</html>

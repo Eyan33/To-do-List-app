@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Configure your Focus application preferences and manage local data.">
+  <title>Settings — Focus</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar__brand"><a class="brand" href="../index.html#today"><span class="brand__mark">F</span><span class="brand__name">Focus</span></a><button class="icon-button sidebar__collapse" id="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">☰</button></div>
+      <button class="profile-switcher" type="button" aria-label="Current workspace"><span class="avatar avatar--brand">E</span><span class="profile-switcher__text"><strong>Personal workspace</strong><small>Free plan</small></span><span class="profile-switcher__chevron">⌄</span></button>
+      <nav class="primary-nav" aria-label="Workspace navigation">
+        <p class="sidebar__section-label">Workspace</p>
+        <a class="nav-link" href="../index.html#today"><span class="nav-link__icon">☀</span><span>Today</span></a>
+        <a class="nav-link" href="../index.html#upcoming"><span class="nav-link__icon">▦</span><span>Upcoming</span></a>
+        <a class="nav-link" href="calendar.html"><span class="nav-link__icon">▣</span><span>Calendar</span></a>
+        <a class="nav-link" href="../index.html#all-tasks"><span class="nav-link__icon">☷</span><span>All tasks</span></a>
+        <p class="sidebar__section-label sidebar__section-label--spaced">Organize</p>
+        <a class="nav-link" href="projects.html"><span class="nav-link__icon">▤</span><span>Projects</span></a>
+        <p class="sidebar__section-label sidebar__section-label--spaced">Overview</p>
+        <a class="nav-link" href="dashboard.html"><span class="nav-link__icon">◫</span><span>Dashboard</span></a>
+        <a class="nav-link" href="../index.html#important"><span class="nav-link__icon">★</span><span>Important</span></a>
+        <a class="nav-link" href="../index.html#completed"><span class="nav-link__icon">✓</span><span>Completed</span></a>
+      </nav>
+      <div class="sidebar__footer"><a class="nav-link is-active" href="settings.html" aria-current="page"><span class="nav-link__icon">⚙</span><span>Settings</span></a><div class="storage-status"><span class="status-indicator"></span><span>Offline storage ready</span></div></div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar__breadcrumb"><span class="topbar__workspace">Personal workspace</span><span aria-hidden="true">/</span><h1>Settings</h1></div>
+        <div class="topbar__actions"><button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">◐</button><a class="avatar avatar--user" href="../index.html#today" aria-label="Back to tasks">E</a></div>
+      </header>
+
+      <section class="task-column settings-page" aria-labelledby="settings-title">
+        <div class="view-heading"><div><p class="eyebrow">PREFERENCES</p><h2 id="settings-title">Settings</h2><p class="view-heading__subtitle">Customize the app and manage your local data.</p></div></div>
+
+        <div class="settings-layout">
+          <nav class="settings-nav" aria-label="Settings sections">
+            <a href="#appearance" class="is-active">Appearance</a>
+            <a href="#general">General</a>
+            <a href="#notifications">Notifications</a>
+            <a href="#data">Data & backup</a>
+            <a href="#about">About</a>
+          </nav>
+
+          <div class="settings-content">
+            <section class="settings-section" id="appearance" aria-labelledby="appearance-title">
+              <div class="settings-section__heading"><h3 id="appearance-title">Appearance</h3><p>Choose how Focus looks on this device.</p></div>
+              <div class="settings-row"><div><strong>Theme</strong><p>Switch between dark and light appearance.</p></div><select id="settings-theme" aria-label="Theme"><option value="dark">Dark</option><option value="light">Light</option><option value="system">Use device setting</option></select></div>
+              <div class="settings-row"><div><strong>Compact task list</strong><p>Reduce spacing between task rows.</p></div><input id="compact-mode" type="checkbox" aria-label="Enable compact task list"></div>
+            </section>
+
+            <section class="settings-section" id="general" aria-labelledby="general-title">
+              <div class="settings-section__heading"><h3 id="general-title">General</h3><p>Set your preferred task and calendar behaviour.</p></div>
+              <div class="settings-row"><div><strong>Start of week</strong><p>Choose the first day shown in your calendar.</p></div><select id="week-start" aria-label="First day of the week"><option value="monday">Monday</option><option value="sunday">Sunday</option></select></div>
+              <div class="settings-row"><div><strong>Date format</strong><p>Choose how dates are displayed.</p></div><select id="date-format" aria-label="Date format"><option value="dd-mm-yyyy">DD-MM-YYYY</option><option value="mm-dd-yyyy">MM-DD-YYYY</option><option value="yyyy-mm-dd">YYYY-MM-DD</option></select></div>
+            </section>
+
+            <section class="settings-section" id="notifications" aria-labelledby="notifications-title">
+              <div class="settings-section__heading"><h3 id="notifications-title">Notifications</h3><p>Control optional reminders on this device.</p></div>
+              <div class="settings-row"><div><strong>Task reminders</strong><p>Allow the app to request browser notification permission when reminders are implemented.</p></div><input id="task-reminders" type="checkbox" aria-label="Enable task reminders"></div>
+            </section>
+
+            <section class="settings-section" id="data" aria-labelledby="data-title">
+              <div class="settings-section__heading"><h3 id="data-title">Data & backup</h3><p>Your tasks are stored locally on this device.</p></div>
+              <div class="settings-row"><div><strong>Export data</strong><p>Download a backup of your tasks and projects.</p></div><button class="button button--secondary" id="export-data-button" type="button">Export backup</button></div>
+              <div class="settings-row"><div><strong>Import data</strong><p>Restore data from a previous Focus backup.</p></div><label class="button button--secondary" for="import-data-file">Choose backup</label><input class="sr-only" id="import-data-file" type="file" accept="application/json,.json"></div>
+              <div class="settings-row settings-row--danger"><div><strong>Clear local data</strong><p>Remove tasks, projects and settings stored by this app on this device. This cannot be undone.</p></div><button class="button button--danger-ghost" id="clear-data-button" type="button">Clear data</button></div>
+            </section>
+
+            <section class="settings-section" id="about" aria-labelledby="about-title">
+              <div class="settings-section__heading"><h3 id="about-title">About Focus</h3><p>Offline-first task and project management.</p></div>
+              <div class="settings-row"><div><strong>Application version</strong><p>Development preview</p></div><span class="badge badge--info">Offline-first</span></div>
+              <div class="settings-row"><div><strong>Storage</strong><p>Browser storage on this device; no account required.</p></div><span id="settings-storage-status" class="badge badge--success">Local</span></div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <input id="settings-file-input" class="sr-only" type="file" accept="application/json,.json">
+  <script type="module" src="../assets/js/pages/settings.js"></script>
+</body>
+</html>

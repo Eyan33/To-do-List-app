@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Organize work and personal goals into projects.">
+  <title>Projects — Focus</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar__brand"><a class="brand" href="../index.html#today"><span class="brand__mark">F</span><span class="brand__name">Focus</span></a><button class="icon-button sidebar__collapse" id="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">☰</button></div>
+      <button class="profile-switcher" type="button" aria-label="Current workspace"><span class="avatar avatar--brand">E</span><span class="profile-switcher__text"><strong>Personal workspace</strong><small>Free plan</small></span><span class="profile-switcher__chevron">⌄</span></button>
+      <nav class="primary-nav" aria-label="Workspace navigation">
+        <p class="sidebar__section-label">Workspace</p>
+        <a class="nav-link" href="../index.html#today"><span class="nav-link__icon">☀</span><span>Today</span></a>
+        <a class="nav-link" href="../index.html#upcoming"><span class="nav-link__icon">▦</span><span>Upcoming</span></a>
+        <a class="nav-link" href="calendar.html"><span class="nav-link__icon">▣</span><span>Calendar</span></a>
+        <a class="nav-link" href="../index.html#all-tasks"><span class="nav-link__icon">☷</span><span>All tasks</span></a>
+        <p class="sidebar__section-label sidebar__section-label--spaced">Organize</p>
+        <a class="nav-link is-active" href="projects.html" aria-current="page"><span class="nav-link__icon">▤</span><span>Projects</span></a>
+        <p class="sidebar__section-label sidebar__section-label--spaced">Overview</p>
+        <a class="nav-link" href="dashboard.html"><span class="nav-link__icon">◫</span><span>Dashboard</span></a>
+        <a class="nav-link" href="../index.html#important"><span class="nav-link__icon">★</span><span>Important</span></a>
+        <a class="nav-link" href="../index.html#completed"><span class="nav-link__icon">✓</span><span>Completed</span></a>
+      </nav>
+      <div class="sidebar__footer"><a class="nav-link" href="settings.html"><span class="nav-link__icon">⚙</span><span>Settings</span></a><div class="storage-status"><span class="status-indicator"></span><span>Offline storage ready</span></div></div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar__breadcrumb"><span class="topbar__workspace">Personal workspace</span><span aria-hidden="true">/</span><h1>Projects</h1></div>
+        <div class="topbar__actions"><label class="search-box" for="projects-search"><span aria-hidden="true">⌕</span><input id="projects-search" type="search" placeholder="Search projects..." autocomplete="off"><kbd>Ctrl K</kbd></label><button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">◐</button><a class="avatar avatar--user" href="settings.html" aria-label="Account settings">E</a></div>
+      </header>
+
+      <section class="task-column projects-page" aria-labelledby="projects-title">
+        <div class="view-heading">
+          <div><p class="eyebrow">ORGANIZE YOUR WORK</p><h2 id="projects-title">Projects</h2><p class="view-heading__subtitle">Group related tasks and keep larger goals moving.</p></div>
+          <div class="view-heading__actions"><button class="button button--primary" id="projects-create-button" type="button">+ New project</button></div>
+        </div>
+
+        <section class="projects-toolbar" aria-label="Project filters">
+          <label class="projects-search" for="project-filter"><span aria-hidden="true">⌕</span><input id="project-filter" type="search" placeholder="Filter projects..."></label>
+          <label class="projects-sort-label" for="projects-sort">Sort by</label>
+          <select id="projects-sort" class="projects-sort"><option value="name">Name</option><option value="created">Recently created</option><option value="progress">Progress</option></select>
+        </section>
+
+        <section class="projects-grid" id="projects-grid" aria-live="polite" aria-label="Your projects">
+          <article class="project-card project-card--inbox">
+            <div class="project-card__top"><span class="project-card__icon" aria-hidden="true">▣</span><span class="badge badge--info">Default</span></div>
+            <h3>Inbox</h3><p>Tasks that have not been assigned to a project.</p>
+            <div class="project-card__meta"><span>0 tasks</span><span>0% complete</span></div>
+            <div class="progress-track" role="progressbar" aria-label="Inbox completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span style="width:0%"></span></div>
+            <a class="project-card__link" href="../index.html#inbox">Open inbox →</a>
+          </article>
+        </section>
+        <div class="projects-empty is-hidden" id="projects-empty"><h3>No projects found</h3><p>Create a project to organize a group of tasks.</p><button class="button button--secondary" id="projects-empty-create" type="button">Create project</button></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="app-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+    <form id="project-form">
+      <div class="dialog-header"><h2 id="project-dialog-title">Create project</h2><button class="icon-button" type="button" data-close-dialog aria-label="Close dialog">×</button></div>
+      <label for="project-name">Project name</label><input id="project-name" name="name" type="text" maxlength="80" placeholder="e.g. Personal goals" required>
+      <label for="project-description">Description (optional)</label><textarea id="project-description" name="description" class="notes-input" rows="3" maxlength="300" placeholder="What is this project about?"></textarea>
+      <div class="dialog-actions"><button class="button button--secondary" type="button" data-close-dialog>Cancel</button><button class="button button--primary" type="submit">Create project</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="../assets/js/pages/projects.js"></script>
+</body>
+</html>

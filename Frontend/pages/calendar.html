@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Plan and review your tasks in a calendar.">
+  <title>Calendar — Focus</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar__brand"><a class="brand" href="../index.html#today"><span class="brand__mark">F</span><span class="brand__name">Focus</span></a><button class="icon-button sidebar__collapse" id="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">☰</button></div>
+      <button class="profile-switcher" type="button" aria-label="Current workspace"><span class="avatar avatar--brand">E</span><span class="profile-switcher__text"><strong>Personal workspace</strong><small>Free plan</small></span><span class="profile-switcher__chevron">⌄</span></button>
+      <nav class="primary-nav" aria-label="Workspace navigation">
+        <p class="sidebar__section-label">Workspace</p>
+        <a class="nav-link" href="../index.html#today"><span class="nav-link__icon">☀</span><span>Today</span></a>
+        <a class="nav-link" href="../index.html#upcoming"><span class="nav-link__icon">▦</span><span>Upcoming</span></a>
+        <a class="nav-link is-active" href="calendar.html" aria-current="page"><span class="nav-link__icon">▣</span><span>Calendar</span></a>
+        <a class="nav-link" href="../index.html#all-tasks"><span class="nav-link__icon">☷</span><span>All tasks</span></a>
+        <p class="sidebar__section-label sidebar__section-label--spaced">Organize</p>
+        <a class="nav-link" href="projects.html"><span class="nav-link__icon">▤</span><span>Projects</span></a>
+        <p class="sidebar__section-label sidebar__section-label--spaced">Overview</p>
+        <a class="nav-link" href="dashboard.html"><span class="nav-link__icon">◫</span><span>Dashboard</span></a>
+        <a class="nav-link" href="../index.html#important"><span class="nav-link__icon">★</span><span>Important</span></a>
+        <a class="nav-link" href="../index.html#completed"><span class="nav-link__icon">✓</span><span>Completed</span></a>
+      </nav>
+      <div class="sidebar__footer"><a class="nav-link" href="settings.html"><span class="nav-link__icon">⚙</span><span>Settings</span></a><div class="storage-status"><span class="status-indicator"></span><span>Offline storage ready</span></div></div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar__breadcrumb"><span class="topbar__workspace">Personal workspace</span><span aria-hidden="true">/</span><h1>Calendar</h1></div>
+        <div class="topbar__actions"><label class="search-box" for="calendar-search"><span aria-hidden="true">⌕</span><input id="calendar-search" type="search" placeholder="Search tasks..." autocomplete="off"><kbd>Ctrl K</kbd></label><button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">◐</button><a class="avatar avatar--user" href="settings.html" aria-label="Account settings">E</a></div>
+      </header>
+
+      <section class="task-column calendar-page" aria-labelledby="calendar-title">
+        <div class="view-heading">
+          <div><p class="eyebrow">PLAN YOUR TIME</p><h2 id="calendar-title">Calendar</h2><p class="view-heading__subtitle">See your deadlines and plan the days ahead.</p></div>
+          <div class="view-heading__actions"><button class="button button--secondary" id="calendar-today-button" type="button">Today</button><a class="button button--primary" href="../index.html#today">+ Add task</a></div>
+        </div>
+
+        <section class="calendar-toolbar" aria-label="Calendar controls">
+          <div class="calendar-toolbar__month"><button class="icon-button" id="calendar-previous" type="button" aria-label="Previous month">‹</button><h3 id="calendar-month-label">Month YYYY</h3><button class="icon-button" id="calendar-next" type="button" aria-label="Next month">›</button></div>
+          <div class="calendar-view-switch" role="group" aria-label="Calendar view"><button type="button" class="is-active" data-calendar-view="month" aria-pressed="true">Month</button><button type="button" data-calendar-view="week" aria-pressed="false">Week</button></div>
+        </section>
+
+        <div class="calendar-layout">
+          <section class="calendar-surface" aria-label="Calendar dates">
+            <div class="calendar-weekdays" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+            <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Monthly task calendar">
+              <p class="calendar-loading">Calendar will appear here.</p>
+            </div>
+          </section>
+          <aside class="calendar-agenda" aria-labelledby="agenda-title">
+            <p class="eyebrow">SELECTED DATE</p><h3 id="agenda-title">Agenda</h3><p id="agenda-date" class="dashboard-muted">Choose a date to view tasks.</p>
+            <div id="calendar-agenda-list" class="dashboard-list"><p class="dashboard-empty">No tasks selected.</p></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script type="module" src="../assets/js/pages/calendar.js"></script>
+</body>
+</html>
