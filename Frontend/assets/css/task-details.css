@@ -1,0 +1,21 @@
+/* TASK DETAILS PANEL */
+.details-panel { overflow: hidden; }
+.details-panel__header { display:flex; align-items:center; justify-content:space-between; }
+.task-details__content { scrollbar-gutter:stable; }
+.task-details__title-label { margin-bottom:8px; }
+.task-details__title:focus { border-radius:var(--radius-xs); box-shadow:0 0 0 2px var(--primary-light); }
+.detail-field label { display:block; margin-bottom:7px; }
+.detail-grid { margin-top:18px; }
+.detail-grid .detail-field { margin-top:0; }
+.detail-section__heading { display:flex; align-items:center; justify-content:space-between; }
+.detail-section__count { display:grid; min-width:23px; height:23px; place-items:center; padding:0 6px; background:var(--bg-tertiary); border-radius:var(--radius-full); }
+.subtask-list:empty { display:none; }
+.subtask-list > * { min-width:0; }
+.inline-add { margin-top:10px; }
+.inline-add input { flex:1; }
+.notes-input { display:block; width:100%; }
+.task-details__footer { display:flex; align-items:center; justify-content:space-between; background:var(--details-panel-bg); }
+@media (max-width:560px) {
+  .detail-grid { grid-template-columns:1fr; gap:0; }
+  .task-details__footer { align-items:stretch; }
+}

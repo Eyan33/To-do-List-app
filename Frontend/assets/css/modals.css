@@ -1,0 +1,17 @@
+/* DIALOGS AND PROJECT CARDS */
+.app-dialog { max-height:min(90vh,700px); overflow-y:auto; }
+.app-dialog form { min-width:0; }
+.app-dialog textarea { width:100%; }
+.dialog-header { display:flex; align-items:center; justify-content:space-between; }
+.dialog-actions { display:flex; flex-wrap:wrap; }
+.app-dialog input,.app-dialog textarea { box-sizing:border-box; }
+.project-card { display:flex; min-width:0; flex-direction:column; gap:12px; padding:18px; background:var(--bg-secondary); border:1px solid var(--border-color); border-radius:var(--radius-md); transition:border-color var(--transition-fast),transform var(--transition-fast); }
+.project-card:hover { border-color:var(--border-light); transform:translateY(-2px); }
+.project-card__top,.project-card__meta { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.project-card__icon { display:grid; width:36px; height:36px; place-items:center; color:var(--primary); background:var(--primary-light); border-radius:var(--radius-sm); }
+.project-card h3 { margin:2px 0 0; font-size:var(--font-size-md); }
+.project-card p { margin:0; color:var(--text-muted); font-size:var(--font-size-sm); }
+.project-card__meta { color:var(--text-muted); font-size:var(--font-size-xs); }
+.project-card .progress-track { height:6px; overflow:hidden; background:var(--bg-tertiary); border-radius:var(--radius-full); }
+.project-card .progress-track span { display:block; height:100%; background:var(--primary); border-radius:inherit; }
+.project-card__link { align-self:flex-start; margin-top:3px; font-size:var(--font-size-sm); font-weight:var(--font-weight-semibold); }
