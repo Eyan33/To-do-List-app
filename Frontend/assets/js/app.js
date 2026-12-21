@@ -3,6 +3,7 @@ import { getState, setState } from "./core/state.js";
 import { storage } from "./core/storage.js";
 import { createTask, loadTasks, removeTask, updateTask } from "./modules/tasks.js";
 import { bindTaskList, renderTaskList } from "./ui/task-list.js";
+import { bindUpcoming } from "./ui/upcoming.js";
 
 function showToast(message) {
   const region = document.querySelector("#toast-region");
@@ -129,6 +130,7 @@ async function initialize() {
       if (collapsed) document.querySelector("#sidebar")?.classList.add("is-collapsed");
     } else {
       await loadTasks();
+      if (document.querySelector("#upcoming-overdue-list")) bindUpcoming();
       document.dispatchEvent(new CustomEvent("focus:tasks-loaded"));
     }
 
