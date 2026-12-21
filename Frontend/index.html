@@ -14,69 +14,28 @@
   <div class="app-shell" id="app">
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
       <div class="sidebar__brand">
-        <a class="brand" href="#today" aria-label="Focus home">
-          <span class="brand__mark" aria-hidden="true">F</span>
-          <span class="brand__name">Focus</span>
-        </a>
-        <button class="icon-button sidebar__collapse" id="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">
-          <span aria-hidden="true">☰</span>
-        </button>
+        <a class="brand" href="index.html#today" aria-label="Focus home"><span class="brand__mark" aria-hidden="true">F</span><span class="brand__name">Focus</span></a>
+        <button class="icon-button sidebar__collapse" id="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true"><span aria-hidden="true">☰</span></button>
       </div>
-
       <button class="profile-switcher" id="profile-switcher" type="button" aria-label="Current workspace">
-        <span class="avatar avatar--brand" aria-hidden="true">E</span>
-        <span class="profile-switcher__text">
-          <strong>Personal workspace</strong>
-          <small>Free plan</small>
-        </span>
-        <span class="profile-switcher__chevron" aria-hidden="true">⌄</span>
+        <span class="avatar avatar--brand" aria-hidden="true">E</span><span class="profile-switcher__text"><strong>Personal workspace</strong><small>Free plan</small></span><span class="profile-switcher__chevron" aria-hidden="true">⌄</span>
       </button>
-
-      <nav class="primary-nav" aria-label="Views">
+      <nav class="primary-nav" aria-label="Main navigation">
         <p class="sidebar__section-label">Workspace</p>
-        <a class="nav-link is-active" href="#today" data-view="today" aria-current="page">
-          <span class="nav-link__icon" aria-hidden="true">☀</span><span>Today</span>
-          <span class="nav-link__count" id="today-count">0</span>
-        </a>
-        <a class="nav-link" href="#upcoming" data-view="upcoming">
-          <span class="nav-link__icon" aria-hidden="true">▦</span><span>Upcoming</span>
-        </a>
-        <a class="nav-link" href="pages/calendar.html">
-          <span class="nav-link__icon" aria-hidden="true">▣</span><span>Calendar</span>
-        </a>
-        <a class="nav-link" href="pages/projects.html"><span class="nav-link__icon" aria-hidden="true">▤</span><span>Projects</span></a>
+        <a class="nav-link is-active" href="index.html#today" aria-current="page" data-view="today"><span class="nav-link__icon" aria-hidden="true">☀</span><span>Today</span></a>
+        <a class="nav-link" href="pages/upcoming.html" data-view="upcoming"><span class="nav-link__icon" aria-hidden="true">▦</span><span>Upcoming</span></a>
+        <a class="nav-link" href="pages/calendar.html"><span class="nav-link__icon" aria-hidden="true">▣</span><span>Calendar</span></a>
+        <a class="nav-link" href="index.html#all-tasks" data-view="all"><span class="nav-link__icon" aria-hidden="true">☷</span><span>All tasks</span></a>
+        <div class="sidebar__section-heading"><p class="sidebar__section-label">Organize</p><button class="icon-button icon-button--small" id="add-project-button" type="button" aria-label="Add project">+</button></div>
+        <div class="project-list" id="project-list"><a class="nav-link" href="index.html#inbox" data-view="inbox"><span class="project-dot project-dot--blue" aria-hidden="true"></span><span>Inbox</span></a></div>
+        <p class="sidebar__section-label sidebar__section-label--spaced">Overview</p>
         <a class="nav-link" href="pages/dashboard.html"><span class="nav-link__icon" aria-hidden="true">◫</span><span>Dashboard</span></a>
-        <a class="nav-link" href="#all-tasks" data-view="all">
-          <span class="nav-link__icon" aria-hidden="true">☷</span><span>All tasks</span>
-        </a>
-
-        <div class="sidebar__section-heading">
-          <p class="sidebar__section-label">Organize</p>
-          <button class="icon-button icon-button--small" id="add-project-button" type="button" aria-label="Add project">+</button>
-        </div>
-        <div class="project-list" id="project-list">
-          <a class="nav-link" href="#inbox" data-view="inbox">
-            <span class="project-dot project-dot--blue" aria-hidden="true"></span><span>Inbox</span>
-          </a>
-        </div>
-
-        <p class="sidebar__section-label sidebar__section-label--spaced">Filters & labels</p>
-        <a class="nav-link" href="#important" data-view="important">
-          <span class="nav-link__icon nav-link__icon--priority" aria-hidden="true">★</span><span>Important</span>
-        </a>
-        <a class="nav-link" href="#completed" data-view="completed">
-          <span class="nav-link__icon" aria-hidden="true">✓</span><span>Completed</span>
-        </a>
+        <a class="nav-link" href="index.html#important" data-view="important"><span class="nav-link__icon" aria-hidden="true">★</span><span>Important</span></a>
+        <a class="nav-link" href="index.html#completed" data-view="completed"><span class="nav-link__icon" aria-hidden="true">✓</span><span>Completed</span></a>
       </nav>
-
       <div class="sidebar__footer">
-        <a class="nav-link" href="pages/settings.html">
-          <span class="nav-link__icon" aria-hidden="true">⚙</span><span>Settings</span>
-        </a>
-        <div class="storage-status" id="storage-status">
-          <span class="status-indicator" aria-hidden="true"></span>
-          <span>Offline storage ready</span>
-        </div>
+        <a class="nav-link" href="pages/settings.html"><span class="nav-link__icon" aria-hidden="true">⚙</span><span>Settings</span></a>
+        <div class="storage-status" id="storage-status"><span class="status-indicator" aria-hidden="true"></span><span>Offline storage ready</span></div>
       </div>
     </aside>
 

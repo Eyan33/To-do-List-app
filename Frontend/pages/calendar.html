@@ -12,22 +12,30 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar" aria-label="Main navigation">
-      <div class="sidebar__brand"><a class="brand" href="../index.html#today"><span class="brand__mark">F</span><span class="brand__name">Focus</span></a><button class="icon-button sidebar__collapse" id="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">☰</button></div>
-      <button class="profile-switcher" type="button" aria-label="Current workspace"><span class="avatar avatar--brand">E</span><span class="profile-switcher__text"><strong>Personal workspace</strong><small>Free plan</small></span><span class="profile-switcher__chevron">⌄</span></button>
-      <nav class="primary-nav" aria-label="Workspace navigation">
+      <div class="sidebar__brand">
+        <a class="brand" href="../index.html#today" aria-label="Focus home"><span class="brand__mark" aria-hidden="true">F</span><span class="brand__name">Focus</span></a>
+        <button class="icon-button sidebar__collapse" id="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true"><span aria-hidden="true">☰</span></button>
+      </div>
+      <button class="profile-switcher" id="profile-switcher" type="button" aria-label="Current workspace">
+        <span class="avatar avatar--brand" aria-hidden="true">E</span><span class="profile-switcher__text"><strong>Personal workspace</strong><small>Free plan</small></span><span class="profile-switcher__chevron" aria-hidden="true">⌄</span>
+      </button>
+      <nav class="primary-nav" aria-label="Main navigation">
         <p class="sidebar__section-label">Workspace</p>
-        <a class="nav-link" href="../index.html#today"><span class="nav-link__icon">☀</span><span>Today</span></a>
-        <a class="nav-link" href="../index.html#upcoming"><span class="nav-link__icon">▦</span><span>Upcoming</span></a>
-        <a class="nav-link is-active" href="calendar.html" aria-current="page"><span class="nav-link__icon">▣</span><span>Calendar</span></a>
-        <a class="nav-link" href="../index.html#all-tasks"><span class="nav-link__icon">☷</span><span>All tasks</span></a>
-        <p class="sidebar__section-label sidebar__section-label--spaced">Organize</p>
-        <a class="nav-link" href="projects.html"><span class="nav-link__icon">▤</span><span>Projects</span></a>
+        <a class="nav-link" href="../index.html#today"><span class="nav-link__icon" aria-hidden="true">☀</span><span>Today</span></a>
+        <a class="nav-link" href="upcoming.html"><span class="nav-link__icon" aria-hidden="true">▦</span><span>Upcoming</span></a>
+        <a class="nav-link is-active" href="calendar.html" aria-current="page"><span class="nav-link__icon" aria-hidden="true">▣</span><span>Calendar</span></a>
+        <a class="nav-link" href="../index.html#all-tasks"><span class="nav-link__icon" aria-hidden="true">☷</span><span>All tasks</span></a>
+        <div class="sidebar__section-heading"><p class="sidebar__section-label">Organize</p><button class="icon-button icon-button--small" id="add-project-button" type="button" aria-label="Add project">+</button></div>
+        <div class="project-list" id="project-list"><a class="nav-link" href="../index.html#inbox"><span class="project-dot project-dot--blue" aria-hidden="true"></span><span>Inbox</span></a></div>
         <p class="sidebar__section-label sidebar__section-label--spaced">Overview</p>
-        <a class="nav-link" href="dashboard.html"><span class="nav-link__icon">◫</span><span>Dashboard</span></a>
-        <a class="nav-link" href="../index.html#important"><span class="nav-link__icon">★</span><span>Important</span></a>
-        <a class="nav-link" href="../index.html#completed"><span class="nav-link__icon">✓</span><span>Completed</span></a>
+        <a class="nav-link" href="dashboard.html"><span class="nav-link__icon" aria-hidden="true">◫</span><span>Dashboard</span></a>
+        <a class="nav-link" href="../index.html#important"><span class="nav-link__icon" aria-hidden="true">★</span><span>Important</span></a>
+        <a class="nav-link" href="../index.html#completed"><span class="nav-link__icon" aria-hidden="true">✓</span><span>Completed</span></a>
       </nav>
-      <div class="sidebar__footer"><a class="nav-link" href="settings.html"><span class="nav-link__icon">⚙</span><span>Settings</span></a><div class="storage-status"><span class="status-indicator"></span><span>Offline storage ready</span></div></div>
+      <div class="sidebar__footer">
+        <a class="nav-link" href="settings.html"><span class="nav-link__icon" aria-hidden="true">⚙</span><span>Settings</span></a>
+        <div class="storage-status" id="storage-status"><span class="status-indicator" aria-hidden="true"></span><span>Offline storage ready</span></div>
+      </div>
     </aside>
 
     <main class="main-panel">
