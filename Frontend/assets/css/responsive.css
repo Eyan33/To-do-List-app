@@ -1,0 +1,79 @@
+/* =====================================================
+   RESPONSIVE APPLICATION LAYOUT
+===================================================== */
+
+@media (min-width: 1500px) {
+  :root { --sidebar-width: 265px; --details-panel-width: 410px; }
+  .task-column { padding-right: clamp(42px, 4vw, 70px); padding-left: clamp(42px, 4vw, 70px); }
+}
+
+@media (max-width: 1100px) {
+  :root { --sidebar-width: 225px; --details-panel-width: 330px; }
+  .task-workspace { grid-template-columns: minmax(340px, 1fr) minmax(285px, var(--details-panel-width)); }
+  .topbar { padding-right: 22px; padding-left: 22px; }
+  .task-column { padding: 26px 22px; }
+  .view-heading { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 820px) {
+  .app-shell { grid-template-columns: 68px minmax(0, 1fr); }
+  .sidebar { align-items: center; padding: 15px 7px 10px; }
+  .sidebar__brand { justify-content: center; margin: 0 0 18px; }
+  .brand__name, .profile-switcher__text, .profile-switcher__chevron,
+  .sidebar__section-label, .nav-link > span:not(.nav-link__icon):not(.project-dot),
+  .nav-link__count, .sidebar__footer .nav-link > span:not(.nav-link__icon),
+  .storage-status { display: none; }
+  .profile-switcher { justify-content: center; width: 44px; padding: 5px; }
+  .primary-nav { width: 100%; align-items: center; padding-top: 20px; }
+  .nav-link { width: 46px; min-height: 43px; justify-content: center; padding: 8px; }
+  .nav-link__icon { font-size: 18px; }
+  .sidebar__section-heading { justify-content: center; width: 100%; }
+  .sidebar__section-heading .icon-button { display: none; }
+  .project-list { width: 100%; justify-items: center; }
+  .project-list .nav-link { min-height: 38px; }
+  .sidebar__footer { align-items: center; width: 100%; }
+  .task-workspace { grid-template-columns: minmax(0, 1fr); }
+  .details-panel { position: fixed; z-index: var(--z-overlay); top: var(--topbar-height); right: 0; bottom: 0; width: min(390px, calc(100vw - 68px)); border-left: 1px solid var(--border-color); box-shadow: var(--shadow-lg); transform: translateX(105%); transition: transform var(--transition-normal); }
+  .details-panel.is-open { transform: translateX(0); }
+  .details-panel__empty { min-height: 100%; }
+  .search-box { width: min(260px, 35vw); }
+}
+
+@media (max-width: 560px) {
+  :root { --topbar-height: 58px; }
+  .app-shell { grid-template-columns: 56px minmax(0, 1fr); }
+  .sidebar { padding-right: 4px; padding-left: 4px; }
+  .brand__mark { width: 31px; height: 31px; }
+  .sidebar__brand { margin-bottom: 14px; }
+  .nav-link { width: 42px; min-height: 41px; }
+  .topbar { min-height: var(--topbar-height); padding: 0 12px; }
+  .topbar__workspace, .topbar__breadcrumb > span[aria-hidden="true"], .search-box kbd { display: none; }
+  .topbar__breadcrumb { gap: 0; }
+  .topbar__actions { gap: 5px; }
+  .search-box { width: 38px; height: 35px; justify-content: center; padding: 0 8px; }
+  .search-box input { width: 0; opacity: 0; }
+  .search-box:focus-within { position: absolute; right: 58px; left: 12px; z-index: 2; width: auto; justify-content: flex-start; background: var(--bg-secondary); }
+  .search-box:focus-within input { width: 100%; opacity: 1; }
+  .avatar--user { width: 30px; height: 30px; }
+  .task-column { padding: 24px 14px; }
+  .view-heading { gap: 14px; margin-bottom: 20px; }
+  .view-heading__actions { width: 100%; }
+  .view-heading__actions .button { flex: 1; }
+  .view-heading h2 { font-size: 1.65rem; }
+  .quick-add { min-height: 45px; }
+  .task-toolbar { margin-top: 20px; }
+  .details-panel { top: var(--topbar-height); width: calc(100vw - 56px); }
+  .task-details__content { padding: 18px 16px; }
+  .details-panel__header, .task-details__footer { padding-right: 16px; padding-left: 16px; }
+  .task-details__footer { flex-wrap: wrap; }
+  .task-details__footer .button { flex: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
