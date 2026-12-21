@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <meta name="description" content="Review overdue and upcoming tasks by due date.">
+  <title>Upcoming — Focus</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="sidebar__brand">
+        <a class="brand" href="../index.html#today"><span class="brand__mark" aria-hidden="true">F</span><span class="brand__name">Focus</span></a>
+        <button class="icon-button sidebar__collapse" id="sidebar-toggle" type="button" aria-label="Toggle sidebar" aria-expanded="true">☰</button>
+      </div>
+      <button class="profile-switcher" id="profile-switcher" type="button" aria-label="Current workspace">
+        <span class="avatar avatar--brand" aria-hidden="true">E</span>
+        <span class="profile-switcher__text"><strong>Personal workspace</strong><small>Free plan</small></span>
+        <span class="profile-switcher__chevron" aria-hidden="true">⌄</span>
+      </button>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <p class="sidebar__section-label">Workspace</p>
+        <a class="nav-link" href="../index.html#today"><span class="nav-link__icon" aria-hidden="true">☀</span><span>Today</span></a>
+        <a class="nav-link is-active" href="upcoming.html" aria-current="page"><span class="nav-link__icon" aria-hidden="true">▦</span><span>Upcoming</span></a>
+        <a class="nav-link" href="calendar.html"><span class="nav-link__icon" aria-hidden="true">▣</span><span>Calendar</span></a>
+        <a class="nav-link" href="../index.html#all-tasks"><span class="nav-link__icon" aria-hidden="true">☷</span><span>All tasks</span></a>
+        <p class="sidebar__section-label sidebar__section-label--spaced">Organize</p>
+        <a class="nav-link" href="projects.html"><span class="nav-link__icon" aria-hidden="true">▤</span><span>Projects</span></a>
+        <p class="sidebar__section-label sidebar__section-label--spaced">Overview</p>
+        <a class="nav-link" href="dashboard.html"><span class="nav-link__icon" aria-hidden="true">◫</span><span>Dashboard</span></a>
+        <a class="nav-link" href="../index.html#important"><span class="nav-link__icon" aria-hidden="true">★</span><span>Important</span></a>
+        <a class="nav-link" href="../index.html#completed"><span class="nav-link__icon" aria-hidden="true">✓</span><span>Completed</span></a>
+      </nav>
+      <div class="sidebar__footer">
+        <a class="nav-link" href="settings.html"><span class="nav-link__icon" aria-hidden="true">⚙</span><span>Settings</span></a>
+        <div class="storage-status"><span class="status-indicator" aria-hidden="true"></span><span>Offline storage ready</span></div>
+      </div>
+    </aside>
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="topbar__breadcrumb"><span class="topbar__workspace">Personal workspace</span><span aria-hidden="true">/</span><h1>Upcoming</h1></div>
+        <div class="topbar__actions">
+          <label class="search-box" for="upcoming-search"><span aria-hidden="true">⌕</span><input id="upcoming-search" type="search" placeholder="Search tasks..." autocomplete="off"><kbd>Ctrl K</kbd></label>
+          <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme">◐</button>
+          <a class="avatar avatar--user" href="settings.html" aria-label="Account settings">E</a>
+        </div>
+      </header>
+      <section class="task-column upcoming-page" aria-labelledby="upcoming-title">
+        <div class="view-heading">
+          <div><p class="eyebrow">PLAN AHEAD</p><h2 id="upcoming-title">Upcoming</h2><p class="view-heading__subtitle">Review deadlines and see what needs your attention next.</p></div>
+          <div class="view-heading__actions"><a class="button button--secondary" href="calendar.html">Open calendar</a><a class="button button--primary" href="../index.html#today">+ Add task</a></div>
+        </div>
+        <section class="upcoming-summary" aria-label="Upcoming task summary">
+          <article class="upcoming-summary__item"><span>Overdue</span><strong id="upcoming-overdue-count">0</strong></article>
+          <article class="upcoming-summary__item"><span>Due today</span><strong id="upcoming-today-count">0</strong></article>
+          <article class="upcoming-summary__item"><span>Next 7 days</span><strong id="upcoming-week-count">0</strong></article>
+        </section>
+        <div class="upcoming-groups">
+          <section class="upcoming-group" aria-labelledby="overdue-title">
+            <div class="upcoming-group__heading"><h3 id="overdue-title">Overdue</h3><span class="upcoming-group__hint">Past due date</span></div>
+            <div class="upcoming-task-list" id="upcoming-overdue-list"><p class="upcoming-empty">No overdue tasks.</p></div>
+          </section>
+          <section class="upcoming-group" aria-labelledby="today-title">
+            <div class="upcoming-group__heading"><h3 id="today-title">Today</h3><span class="upcoming-group__hint">Due today</span></div>
+            <div class="upcoming-task-list" id="upcoming-today-list"><p class="upcoming-empty">No tasks due today.</p></div>
+          </section>
+          <section class="upcoming-group" aria-labelledby="tomorrow-title">
+            <div class="upcoming-group__heading"><h3 id="tomorrow-title">Tomorrow</h3><span class="upcoming-group__hint">Due tomorrow</span></div>
+            <div class="upcoming-task-list" id="upcoming-tomorrow-list"><p class="upcoming-empty">Nothing scheduled for tomorrow.</p></div>
+          </section>
+          <section class="upcoming-group" aria-labelledby="later-title">
+            <div class="upcoming-group__heading"><h3 id="later-title">Later</h3><span class="upcoming-group__hint">Coming up after tomorrow</span></div>
+            <div class="upcoming-task-list" id="upcoming-later-list"><p class="upcoming-empty">No later tasks scheduled.</p></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
