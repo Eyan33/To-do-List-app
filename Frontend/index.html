@@ -7,7 +7,7 @@
   <meta name="description" content="A focused, offline-first task and project manager.">
   <title>Focus — Tasks & Projects</title>
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -41,9 +41,11 @@
         <a class="nav-link" href="#upcoming" data-view="upcoming">
           <span class="nav-link__icon" aria-hidden="true">▦</span><span>Upcoming</span>
         </a>
-        <a class="nav-link" href="#calendar" data-view="calendar">
+        <a class="nav-link" href="pages/calendar.html">
           <span class="nav-link__icon" aria-hidden="true">▣</span><span>Calendar</span>
         </a>
+        <a class="nav-link" href="pages/projects.html"><span class="nav-link__icon" aria-hidden="true">▤</span><span>Projects</span></a>
+        <a class="nav-link" href="pages/dashboard.html"><span class="nav-link__icon" aria-hidden="true">◫</span><span>Dashboard</span></a>
         <a class="nav-link" href="#all-tasks" data-view="all">
           <span class="nav-link__icon" aria-hidden="true">☷</span><span>All tasks</span>
         </a>
@@ -68,7 +70,7 @@
       </nav>
 
       <div class="sidebar__footer">
-        <a class="nav-link" href="#settings" data-view="settings">
+        <a class="nav-link" href="pages/settings.html">
           <span class="nav-link__icon" aria-hidden="true">⚙</span><span>Settings</span>
         </a>
         <div class="storage-status" id="storage-status">
